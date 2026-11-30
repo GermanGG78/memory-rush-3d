@@ -1,0 +1,24 @@
+name: Pruebas automáticas de Memory Rush 3D
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verificar la sintaxis y las reglas del juego
+        run: |
+          node --check src/engine.js
+          node --check src/main.js
+          node --check src/threeBoard.js
+          npm test

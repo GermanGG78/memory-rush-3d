@@ -1,0 +1,92 @@
+
+> memory-rush-3d@2.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: 07: define tres tableros y relojes correctos
+ok 1 - 07: define tres tableros y relojes correctos
+  ---
+  duration_ms: 2.950917
+  type: 'test'
+  ...
+# Subtest: regla: dos cartas idénticas por cada símbolo en 8/18/32 parejas
+ok 2 - regla: dos cartas idénticas por cada símbolo en 8/18/32 parejas
+  ---
+  duration_ms: 0.677377
+  type: 'test'
+  ...
+# Subtest: alias: 3-20 caracteres, caracteres permitidos
+ok 3 - alias: 3-20 caracteres, caracteres permitidos
+  ---
+  duration_ms: 0.382789
+  type: 'test'
+  ...
+# Subtest: puntuación exacta y mínimo 0
+ok 4 - puntuación exacta y mínimo 0
+  ---
+  duration_ms: 0.178786
+  type: 'test'
+  ...
+# Subtest: RF02: primera carta visible, duplicada ignorada
+ok 5 - RF02: primera carta visible, duplicada ignorada
+  ---
+  duration_ms: 0.812388
+  type: 'test'
+  ...
+# Subtest: RF02: pareja correcta permanece descubierta y suma 100
+ok 6 - RF02: pareja correcta permanece descubierta y suma 100
+  ---
+  duration_ms: 0.370801
+  type: 'test'
+  ...
+# Subtest: RF02: error resta 20 sin puntos negativos; bloqueo de 900 ms
+ok 7 - RF02: error resta 20 sin puntos negativos; bloqueo de 900 ms
+  ---
+  duration_ms: 0.402959
+  type: 'test'
+  ...
+# Subtest: P/Esc: pausa congela el reloj y reanudación conserva estado
+ok 8 - P/Esc: pausa congela el reloj y reanudación conserva estado
+  ---
+  duration_ms: 0.258744
+  type: 'test'
+  ...
+# Subtest: victoria: 58 parejas, avanza 1->2->3, conserva puntuación y bonifica segundos enteros
+ok 9 - victoria: 58 parejas, avanza 1->2->3, conserva puntuación y bonifica segundos enteros
+  ---
+  duration_ms: 4.642742
+  type: 'test'
+  ...
+# Subtest: derrota al llegar a cero sin terminar todas las parejas
+ok 10 - derrota al llegar a cero sin terminar todas las parejas
+  ---
+  duration_ms: 0.603727
+  type: 'test'
+  ...
+# Subtest: abandono no se considera victoria o derrota; sin puntaje en ranking
+ok 11 - abandono no se considera victoria o derrota; sin puntaje en ranking
+  ---
+  duration_ms: 0.247508
+  type: 'test'
+  ...
+# Subtest: reiniciar vuelve a nivel 1 y borra contadores
+ok 12 - reiniciar vuelve a nivel 1 y borra contadores
+  ---
+  duration_ms: 0.134801
+  type: 'test'
+  ...
+# Subtest: última pareja con 0.2s restantes añade 0 segundos extra y completa
+ok 13 - última pareja con 0.2s restantes añade 0 segundos extra y completa
+  ---
+  duration_ms: 0.315028
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.63076

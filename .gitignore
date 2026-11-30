@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+!.env.example
+config.private.js
+*.log
+coverage/
+playwright-report/
+__pycache__/
+*.pyc
+.idea/
+.vscode/

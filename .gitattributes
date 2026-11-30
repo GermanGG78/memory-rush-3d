@@ -1,0 +1,10 @@
+# Evitar cambios automáticos en documentos y recursos multimedia
+*.docx binary
+*.png binary
+*.ogg binary
+*.bat text eol=crlf
+*.sh text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
