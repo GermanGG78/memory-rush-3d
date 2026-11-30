@@ -2,7 +2,7 @@
 export const LEVELS = Object.freeze([
   Object.freeze({level:1, name:'Fácil', rows:4, cols:4, pairs:8, seconds:120}),
   Object.freeze({level:2, name:'Medio', rows:6, cols:6, pairs:18, seconds:270}),
-  Object.freeze({level:3, name:'Difícil', rows:8, cols:8, pairs:32, seconds:480})
+  Object.freeze({level:3, name:'Difícil', rows:8, cols:8, pairs:32, seconds:720})
 ]);
 export function calculateScore(correct, mistakes, bonusSeconds) {
   return Math.max(0, 100 * correct - 20 * mistakes + 2 * bonusSeconds);
@@ -91,7 +91,7 @@ export class LocalGame {
       }
       return {...this.snapshot(),event:'match',card_index:index,card_symbol:this.deck[index],other_index:prev,other_symbol:this.deck[prev]};
     }
-    this.mistakes++; this.lockUntil=now+900;this.mismatch=[prev,index];
+    this.mistakes++; this.lockUntil=now+(this.level===3?1500:900);this.mismatch=[prev,index];
     return {...this.snapshot(),event:'mismatch',card_index:index,card_symbol:this.deck[index],other_index:prev,other_symbol:this.deck[prev]};
   }
   pause() {

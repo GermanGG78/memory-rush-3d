@@ -19,13 +19,13 @@ Proyecto web con modo local y modo en la nube mediante Supabase. Para reproducir
 |---|---|---|---|
 | Fácil | 4×4 | 8 | 120 s |
 | Medio | 6×6 | 18 | 270 s |
-| Difícil | 8×8 | 32 | 480 s |
+| Difícil | 8×8 | 32 | 720 s |
 
 - Se destapan **exactamente dos cartas distintas** por intento. Cada figura aparece en dos cartas.
 - Coincidencia: quedan descubiertas, suman 100 puntos.
-- Error: se descuenta 20, se muestran 0.9 segundos y vuelven al reverso; no se permiten clics nuevos durante el bloqueo.
+- Error: se descuenta 20, se muestran 0.9 segundos (1.5 segundos en el nivel 3) y vuelven al reverso; no se permiten clics nuevos durante el bloqueo.
 - Al terminar un nivel: +2 puntos por cada segundo entero sobrante; se carga el siguiente tablero con su reloj completo.
-- `P = max(0, 100 × aciertos − 20 × errores + 2 × segundos restantes bonificados)`; límite teórico 7,540.
+- `P = max(0, 100 × aciertos − 20 × errores + 2 × segundos restantes bonificados)`; límite teórico 8,020.
 - Sin vidas. Se pierde al acabar un tiempo de nivel; se gana al completar los tres. Reiniciar empieza en nivel 1. Abandonar al menú no registra una puntuación.
 
 ## Carpeta del proyecto
@@ -42,12 +42,18 @@ src/config.js                   URL de nube y clave publicable
 assets/audio/musica/            Cuatro pistas originales
 assets/audio/efectos/           Ocho efectos originales
 sql/01_supabase_memory_rush.sql Tablas, seguridad RLS y lógica autoritativa del servidor
-tests/engine.test.mjs           13 pruebas automatizadas
+tests/engine.test.mjs           15 pruebas automatizadas
 scripts/make_diagrams.py        Regenera los diagramas
 fuentes/generar_audio.py        Fuente de audios originales
 docs/                           Manuales, GDD, diagramas y bocetos
 evidencias/                     Plantillas para pruebas y capturas REALES
 ```
+
+## Ajuste de dificultad del nivel 3 (SC-01)
+
+El nivel 3 mantiene 64 cartas y 32 parejas, pero aumenta de 8 a 12 minutos. Los errores permanecen visibles 1.5 segundos en nivel 3; los niveles 1 y 2 no cambian. El máximo teórico pasa a 8,020 puntos.
+
+**Instancia Supabase existente:** ejecuta **solo** `sql/03_ajuste_nivel_3_EXISTENTE.sql` en SQL Editor (conserva jugadores y puntuaciones). No vuelvas a ejecutar el SQL de creación de tablas. Después inicia una sesión nueva para comprobar el tiempo en modo nube. La migración debe verificarse con capturas reales y sus resultados se añadirán a la evidencia.
 
 ## Realizar la integración real en nube
 
@@ -70,7 +76,7 @@ node --version
 npm test
 ```
 
-No se instala ningún paquete npm para las pruebas. La batería comprueba 13 comportamientos de las reglas. El render 3D depende de conectividad con el CDN de Three.js. Las pruebas de nube, navegadores y GitHub necesitan realizarse en el equipo del alumno y documentarse; no se incluyen resultados falsos.
+No se instala ningún paquete npm para las pruebas. La batería comprueba 15 comportamientos de las reglas. El render 3D depende de conectividad con el CDN de Three.js. Las pruebas de nube, navegadores y GitHub necesitan realizarse en el equipo del alumno y documentarse; no se incluyen resultados falsos.
 
 ## Repositorio y pruebas
 
