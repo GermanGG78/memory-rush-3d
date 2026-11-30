@@ -12,3 +12,10 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# Archivos auxiliares de preparación (no versionar)
+ENTREGA_LEER_PRIMERO.txt
+docs/PUBLICAR_EN_GITHUB.md
+docs/SUBIR_A_GITHUB_AHORA.md
+docs/GITHUB_Y_ENTREGA.md
+publicar_github_windows.bat

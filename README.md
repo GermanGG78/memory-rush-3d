@@ -1,12 +1,12 @@
-# Memory Rush 3D — Entrega técnica v2.0
+# Memory Rush 3D
 
 Juego web de memoria con **Three.js r0.187.0**, JavaScript, 3 niveles (4×4, 6×6, 8×8), música y efectos Ogg, puntuación exacta y clasificación remota de los 10 mejores resultados. Incluye motor de **práctica local** y modo oficial con validación de jugadas y cálculo de puntuación en **Supabase PostgreSQL**.
 
-> **Estado honesto:** el juego, las reglas locales, el esquema y endpoints de nube y los documentos están preparados. Para tener ranking REAL y demostrar persistencia se debe crear un proyecto de Supabase, ejecutar `sql/01_supabase_memory_rush.sql`, configurar `src/config.js` y completar las pruebas presenciales. La nube todavía **no se probó en una instancia real**. El render de Three.js se carga desde CDN, de modo que se necesita internet para iniciar incluso en práctica local; práctica local significa sin base de datos, no necesariamente sin internet.
+Proyecto web con modo local y modo en la nube mediante Supabase. Para reproducir la integración en otra instancia, ejecuta el SQL correspondiente y configura la URL del proyecto y la clave publicable. Las pruebas de persistencia deben documentarse con evidencia real.
 
 ## Iniciar la versión jugable
 
-1. Descomprime `Memory_Rush_3D_Entrega_Final.zip`.
+1. Clona este repositorio con Git o descárgalo como ZIP desde GitHub y extrae los archivos.
 2. En **Windows** ejecuta `iniciar_windows.bat`, o abre la carpeta en VS Code con **Live Server**. En Linux/macOS ejecuta `./iniciar_linux.sh`.
 3. Abre **http://localhost:8000** en Chrome, Edge o Firefox con internet. No abras `index.html` con doble clic como `file://`.
 4. Escribe un alias de 3 a 20 caracteres. Pulsa **Jugar ahora**.
@@ -38,7 +38,7 @@ src/threeBoard.js               Tablero tridimensional en Three.js + raycasting
 src/engine.js                   Reglas puras y práctica local
 src/audio.js                    12 recursos de audio Ogg Vorbis
 src/cloud.js                    Adaptador HTTPS a API RPC de Supabase
-src/config.js                   URL de nube y clave PUBLICABLE (lo completa el usuario)
+src/config.js                   URL de nube y clave publicable
 assets/audio/musica/            Cuatro pistas originales
 assets/audio/efectos/           Ocho efectos originales
 sql/01_supabase_memory_rush.sql Tablas, seguridad RLS y lógica autoritativa del servidor
@@ -72,14 +72,11 @@ npm test
 
 No se instala ningún paquete npm para las pruebas. La batería comprueba 13 comportamientos de las reglas. El render 3D depende de conectividad con el CDN de Three.js. Las pruebas de nube, navegadores y GitHub necesitan realizarse en el equipo del alumno y documentarse; no se incluyen resultados falsos.
 
-## Repositorio GitHub previsto
+## Repositorio y pruebas
 
-**Nombre del repositorio:** `memory-rush-3d` · **Cuenta:** `GermanGG78`.
-El repositorio remoto `GermanGG78/memory-rush-3d` ya fue creado (privado). Su contenido deberá publicarse desde la computadora con `publicar_github_windows.bat` o siguiendo `docs/SUBIR_A_GITHUB_AHORA.md`. Consulta **`docs/SUBIR_A_GITHUB_AHORA.md`** para subir todos los archivos y comprobar GitHub Actions. El paquete incluye un flujo `.github/workflows/pruebas.yml` que ejecutará las pruebas después de publicar el código. Recomendamos repositorio privado porque el GDD incluye información académica.
+El código fuente, los modelos, la documentación y los recursos del juego se versionan en este repositorio. Las pruebas automáticas se ejecutan desde `tests/engine.test.mjs` con `npm test`. La configuración de GitHub Actions está en `.github/workflows/pruebas.yml`.
 
-## Publicar en GitHub
-
-Consulta `docs/GITHUB_Y_ENTREGA.md`. Debes subir el contenido de esta carpeta, no el ZIP, a **tu repositorio real**. Nunca subas `sb_secret_*`, `service_role`, contraseñas ni un archivo `.env`. La clave publicable no es secreta, pero es importante mantener los privilegios restringidos mediante las políticas SQL.
+La integración con Supabase requiere únicamente la URL del proyecto y una clave publicable, nunca contraseñas de base de datos ni claves de administración. Los resultados manuales, capturas y cambios deben documentarse con evidencia auténtica.
 
 ## Licencias
 
@@ -88,4 +85,3 @@ Consulta `docs/GITHUB_Y_ENTREGA.md`. Debes subir el contenido de esta carpeta, n
 - Los símbolos de cartas, escenarios, textos y CSS fueron creados como parte de esta versión; los bocetos anteriores se conservan en `docs/bocetos`.
 - **No se deben utilizar logotipos, música o imágenes de terceros sin verificar la licencia.**
 
-**Preparado para el GDD y la demostración académica. La evidencia real de nube, repositorio y solicitud de cambio del docente aún requiere las acciones documentadas.**
