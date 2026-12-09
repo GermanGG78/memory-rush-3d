@@ -52,7 +52,7 @@ async function flipCard(index){
    if(result.event==='first'||result.event==='mismatch'||result.event==='match'||result.event==='won'||result.event==='level_complete')ui.audio.effect('flip');
    applySnapshot(result);
    if(result.event==='match') {ui.audio.effect('match');showToast('¡Pareja encontrada! +100 puntos');}
-   if(result.event==='mismatch'){ui.audio.effect('mismatch');setTimeout(()=>refreshState(true),970);}
+   if(result.event==='mismatch'){ui.audio.effect('mismatch');setTimeout(()=>refreshState(true),result.level===3?1570:970);}
    if(result.event==='level_complete'){ui.audio.effect('level');showToast(`¡Nivel ${result.completed_level} completado! Próximo tablero`);}
    if(result.event==='won')ui.audio.music('won');
  }catch(e){notify('Error al seleccionar carta: '+e.message);}finally{ui.busy=false;}

@@ -15,7 +15,7 @@ create table if not exists public.partidas (
   id bigint generated always as identity primary key,
   id_jugador bigint not null references public.jugadores(id) on delete restrict,
   id_sesion uuid not null unique,
-  puntuacion integer not null check(puntuacion>=0 and puntuacion<=7540),
+  puntuacion integer not null check(puntuacion>=0 and puntuacion<=8020),
   nivel_alcanzado integer not null check(nivel_alcanzado between 1 and 3),
   fecha_partida timestamptz not null default now(),
   resultado varchar(8) not null check(resultado in ('won','lost'))
@@ -196,7 +196,8 @@ begin
        parejas:=case siguiente when 2 then 18 else 32 end;
        update public.sesiones set nivel=siguiente, baraja=private_memory.baraja(parejas),
           emparejadas='{}'::integer[], primera=-1,pendiente_a=-1,pendiente_b=-1,bloqueo_hasta=null,
-          iniciado_en=clock_timestamp(), vence_en=clock_timestamp()+(parejas*15 || ' seconds')::interval
+          iniciado_en=clock_timestamp(), vence_en=clock_timestamp()+
+          (case when siguiente=3 then interval '720 seconds' else interval '270 seconds' end)
         where id=p_session;
        select * into s from public.sesiones where id=p_session;
        return private_memory.instantanea(s) || jsonb_build_object('event','level_complete','completed_level',completado);
@@ -205,7 +206,8 @@ begin
    return private_memory.instantanea(s) || jsonb_build_object('event','match','card_index',p_index,'card_symbol',carta,'other_index',anterior,'other_symbol',carta);
  else
    update public.sesiones set primera=-1, errores=errores+1,
-      pendiente_a=anterior,pendiente_b=p_index, bloqueo_hasta=clock_timestamp()+interval '900 milliseconds'
+      pendiente_a=anterior,pendiente_b=p_index, bloqueo_hasta=clock_timestamp()+
+      (case when s.nivel=3 then interval '1500 milliseconds' else interval '900 milliseconds' end)
    where id=p_session;
    select * into s from public.sesiones where id=p_session;
    return private_memory.instantanea(s) || jsonb_build_object('event','mismatch','card_index',p_index,'card_symbol',carta,'other_index',anterior,'other_symbol',s.baraja[anterior+1]);
